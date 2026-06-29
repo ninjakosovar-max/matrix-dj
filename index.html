@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: transparent; }
+        #matrix { 
+            display: block; 
+            background: transparent; 
+            height: 90vh; 
+            width: 250px; 
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.height = window.innerHeight / 1.1;
+    canvas.width = 250; 
+
+    const fontSize = 20;
+    const columns = 8;
+    const drops = Array(columns).fill(0);
+    
+    let frameCount = 0;
+    
+    const djs = [
+        "DJ QUEEN", "DJ ANONYMOUS", "DJ TRIMRESHA", 
+        "DJ VITO", "DJ LANDI", "DJ EMANUEL", "DJ BESI"
+    ];
+
+    const activeNames = Array(columns).fill(0).map(() => Math.floor(Math.random() * djs.length));
+
+    function draw() {
+        // Vlera 0.01 e bën sfondin shumë më transparent (gjurmët zgjasin më shumë)
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.01)'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Vetëm ngjyra e kuqe
+        ctx.fillStyle = '#FF0000'; 
+        ctx.font = 'bold ' + fontSize + 'px monospace';
+
+        frameCount++;
+        if (frameCount % 3 !== 0) return;
+
+        for (let i = 0; i < drops.length; i++) {
+            const name = djs[activeNames[i]];
+            const char = name.charAt(drops[i] % name.length);
+            
+            ctx.fillText(char, i * 30 + 5, (drops[i] + 1) * fontSize);
+
+            if ((drops[i] + 1) * fontSize > canvas.height && Math.random() > 0.95) {
+                drops[i] = 0;
+                activeNames[i] = Math.floor(Math.random() * djs.length);
+            } else {
+                drops[i]++;
+            }
+        }
+    }
+
+    setInterval(draw, 50);
+</script>
+
+</body>
+</html>
