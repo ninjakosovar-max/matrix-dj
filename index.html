@@ -22,8 +22,8 @@
     canvas.height = window.innerHeight / 1.1;
     canvas.width = 250; 
 
-    const fontSize = 12;
-    const columns = 20;
+    const fontSize = 8;
+    const columns = 35;
     const drops = Array(columns).fill(0);
     
     let frameCount = 0;
@@ -51,7 +51,7 @@
             const name = djs[activeNames[i]];
             const char = name.charAt(drops[i] % name.length);
             
-            ctx.fillText(char, i * 12 + 5, (drops[i] + 1) * fontSize);
+            ctx.fillText(char, i * 7 + 2, (drops[i] + 1) * fontSize);
 
             if ((drops[i] + 1) * fontSize > canvas.height && Math.random() > 0.95) {
                 drops[i] = 0;
